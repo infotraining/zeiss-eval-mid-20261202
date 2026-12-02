@@ -22,3 +22,16 @@ private:
     int effort_;
 };
 
+class TaskGroup : public WorkItem
+{
+public:
+    explicit TaskGroup();
+    int effort() const override;
+    std::unique_ptr<WorkItem> clone() const override;
+
+    void add(std::unique_ptr<WorkItem>&&);
+    size_t child_count() const;
+
+private:
+    std::vector<std::unique_ptr<WorkItem>> _children;
+};
