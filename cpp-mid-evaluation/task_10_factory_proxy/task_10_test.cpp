@@ -10,38 +10,26 @@ using namespace Solution;
 
 TEST(FactoryProxyTest, ProxyCreatesAndReusesBackendOnFirstUse)
 {
-    FAIL() << "This test requires the solution implementation.";
-
-    // Uncomment the following lines once the solution implementation is available.
-
-    // StorageProxy proxy(std::make_unique<MemoryStorageFactory>());
-    // EXPECT_FALSE(proxy.initialized());
-    // proxy.put("name", "Ada");
-    // EXPECT_TRUE(proxy.initialized());
-    // EXPECT_EQ(proxy.get("name"), "Ada");
-    // EXPECT_TRUE(proxy.initialized());
+    StorageProxy proxy(std::make_unique<MemoryStorageFactory>());
+    EXPECT_FALSE(proxy.initialized());
+    proxy.put("name", "Ada");
+    EXPECT_TRUE(proxy.initialized());
+    EXPECT_EQ(proxy.get("name"), "Ada");
+    EXPECT_TRUE(proxy.initialized());
 }
 
 TEST(FactoryProxyTest, FactoriesSelectStorageBehavior)
 {
-    FAIL() << "This test requires the solution implementation.";
+    StorageProxy normal(std::make_unique<MemoryStorageFactory>());
+    normal.put("key", "value");
+    EXPECT_FALSE(normal.get("KEY").has_value());
 
-    // Uncomment the following lines once the solution implementation is available.
-
-    // StorageProxy normal(std::make_unique<MemoryStorageFactory>());
-    // normal.put("key", "value");
-    // EXPECT_FALSE(normal.get("KEY").has_value());
-
-    // StorageProxy uppercase(std::make_unique<UppercaseStorageFactory>());
-    // uppercase.put("key", "value");
-    // EXPECT_EQ(uppercase.get("KEY"), "value");
+    StorageProxy uppercase(std::make_unique<UppercaseStorageFactory>());
+    uppercase.put("key", "value");
+    EXPECT_EQ(uppercase.get("KEY"), "value");
 }
 
 TEST(FactoryProxyTest, RejectsNullFactory)
 {
-    FAIL() << "This test requires the solution implementation.";
-
-    // Uncomment the following line once the solution implementation is available.
-
-    // EXPECT_THROW((StorageProxy(nullptr)), std::invalid_argument);
+    EXPECT_THROW((StorageProxy(nullptr)), std::invalid_argument);
 }

@@ -40,5 +40,9 @@ public:
     bool initialized() const;
 
 private:
+    Storage& backend();
+    const Storage& backend() const;
+
     std::unique_ptr<StorageFactory> factory_;
+    mutable std::unique_ptr<Storage> storage_;
 };
