@@ -22,7 +22,11 @@ const ScoredItem* find_item_by_id(const std::vector<ScoredItem>& items, int id)
         if (item.id == id)
             return &item;
     }
+    
     return nullptr;
+
+    const auto iterator = std::ranges::find(items, id, &ScoredItem::id);
+    return iterator == items.end() ? nullptr : &*iterator;
 }
 
 std::vector<ScoredItem> get_top_n(const std::vector<ScoredItem>& items, std::size_t n)

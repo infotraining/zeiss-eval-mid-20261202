@@ -75,9 +75,9 @@ TEST(BoundedQueueTest, CloseWakesBlockedProducer)
 
 TEST(BoundedQueueTest, RejectsZeroCapacity)
 {
-    FAIL() << "This test requires the solution implementation.";
+    // FAIL() << "This test requires the solution implementation.";
 
     // Uncomment the following code to enable the test
 
-    // EXPECT_THROW((BoundedQueue<int>(0)), std::invalid_argument);
+    EXPECT_THROW((BoundedQueue<int>(0)), std::invalid_argument);
 }
