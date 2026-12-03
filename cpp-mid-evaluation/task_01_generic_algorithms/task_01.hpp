@@ -5,16 +5,22 @@
 #include <type_traits>
 #include <vector>
 
+inline namespace ej1
+{
+
 template <typename T>
 class ValueSeries
 {
 public:
     void add(const T& value);
+
     std::size_t size() const;
+
     const std::vector<T>& values() const;
 
-    // void emplace(std::size_t count, const T& value);
+    // void emplace(std::size_t count, const T& value); // ej1
 
+    // solution - kp
     template <typename... Args>
     void emplace(Args&&... args)
     {
@@ -45,4 +51,6 @@ std::vector<std::invoke_result_t<Transform, const typename InputRange::value_typ
     }
 
     return output;
+}
+
 }

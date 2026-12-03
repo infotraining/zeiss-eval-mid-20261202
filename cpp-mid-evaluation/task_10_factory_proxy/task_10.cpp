@@ -1,4 +1,4 @@
-#include "task_10.hpp"
+    #include "task_10.hpp"
 
 #include <algorithm>
 #include <map>
@@ -6,45 +6,47 @@
 
 namespace
 {
-std::string toUpper(std::string value)
-{
-    std::transform(value.begin(), value.end(), value.begin(), [](unsigned char c) {
-        return static_cast<char>(std::toupper(c));
-    });
-    return value;
-}
-
-class MemoryStorage final : public Storage
-{
-public:
-    explicit MemoryStorage(bool uppercaseKeys) : uppercaseKeys_(uppercaseKeys)
+    std::string toUpper(std::string value)
     {
+        std::transform(value.begin(), value.end(), value.begin(), [](unsigned char c) {
+            return static_cast<char>(std::toupper(c));
+        });
+        return value;
     }
 
-    void put(std::string key, std::string value) override
+    class MemoryStorage final : public Storage
     {
-        data_[normalize(key)] = value;
-    }
-
-    std::optional<std::string> get(const std::string& key) const override
-    {
-        const auto it = data_.find(normalize(key));
-        if (it == data_.end()) {
-            return std::nullopt;
+    public:
+        explicit MemoryStorage(bool uppercaseKeys)
+            : uppercaseKeys_(uppercaseKeys)
+        {
         }
 
-        return it->second;
-    }
+        void put(std::string key, std::string value) override
+        {
+            data_[normalize(key)] = value;
+        }
 
-private:
-    std::string normalize(const std::string& key) const
-    {
-        return uppercaseKeys_ ? toUpper(key) : key;
-    }
+        std::optional<std::string> get(const std::string& key) const override
+        {
+            const auto it = data_.find(normalize(key));
+            if (it == data_.end())
+            {
+                return std::nullopt;
+            }
 
-    bool uppercaseKeys_;
-    std::map<std::string, std::string> data_;
-};
+            return it->second;
+        }
+
+    private:
+        std::string normalize(const std::string& key) const
+        {
+            return uppercaseKeys_ ? toUpper(key) : key;
+        }
+
+        bool uppercaseKeys_;
+        std::map<std::string, std::string> data_;
+    };
 } // namespace
 
 std::unique_ptr<Storage> MemoryStorageFactory::create() const
@@ -57,7 +59,8 @@ std::unique_ptr<Storage> UppercaseStorageFactory::create() const
     return std::make_unique<MemoryStorage>(true);
 }
 
-StorageProxy::StorageProxy(std::unique_ptr<StorageFactory> factory) : factory_(std::move(factory))
+StorageProxy::StorageProxy(std::unique_ptr<StorageFactory> factory)
+    : factory_(std::move(factory))
 {
 }
 
@@ -83,7 +86,8 @@ Storage& StorageProxy::backend()
 
 const Storage& StorageProxy::backend() const
 {
-    if (!storage_) {
+    if (!storage_)
+    {
         storage_ = factory_->create();
     }
 
